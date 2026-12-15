@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Emsal · avukatın bütün işi tek uygulamada</title>
+<style>
+  @font-face { font-family:Outfit; src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2"); font-weight:100 900; unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family:Outfit; src:url(fonts/outfit-latin-ext-wght-normal.woff2) format("woff2"); font-weight:100 900; unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  /* the app's dark tokens (web/src/app/ui/tokens.css) */
+  :root { --bg:#141c24; --s1:#1b2530; --s2:#243240; --s3:#304253; --line:#2a3846; --t1:#ecf1f4; --t2:#b7c5d0; --t3:#8fa2b2; --accent:#1abc9c; --on-accent:#06241f; --deep:#0e151b; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--t1); font:16px/1.6 Outfit, system-ui, sans-serif; }
+  a { color:inherit; }
+  .wrap { max-width:1280px; margin:0 auto; padding:0 32px; }
+  nav .wrap { display:flex; align-items:center; gap:26px; height:68px; }
+  nav b { font-size:21px; margin-right:auto; }
+  nav { border-bottom:1px solid var(--line); }
+  nav a { text-decoration:none; color:var(--t2); font-size:15px; }
+  nav a:hover { color:var(--t1); }
+  nav a.cta { background:var(--accent); color:var(--on-accent); padding:8px 16px; font-weight:600; }
+  .hero { display:grid; grid-template-columns:1fr auto; gap:40px; align-items:end; padding:72px 0 40px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:60px; line-height:1.04; letter-spacing:-.03em; font-weight:650; max-width:820px; }
+  .lead { margin:20px 0 0; color:var(--t2); font-size:19px; max-width:720px; }
+  .get { display:grid; gap:8px; min-width:280px; }
+  .get a { display:grid; padding:13px 18px; border:1px solid var(--line); background:var(--s1); text-decoration:none; }
+  .get a.mine { background:var(--accent); border-color:var(--accent); color:var(--on-accent); }
+  .get a:hover { border-color:var(--t3); }
+  .get b { font-weight:600; }
+  .get span { font-size:13px; opacity:.75; }
+  .get-low { margin-bottom:20px; }
+  .ver { margin:4px 0 0; color:var(--t3); font-size:13px; font-variant-numeric:tabular-nums; }
+  .tour { display:grid; grid-template-columns:340px 1fr; gap:36px; padding:40px 0 0; }
+  .tabs { display:grid; align-content:start; border-top:1px solid var(--line); }
+  .tabs button { all:unset; cursor:pointer; display:block; padding:16px 0 16px 18px; border-bottom:1px solid var(--line); border-left:3px solid transparent; }
+  .tabs button b { display:block; font-size:18px; font-weight:600; color:var(--t3); }
+  .tabs button p { margin:4px 0 0; color:var(--t2); font-size:15px; display:none; }
+  .tabs button[aria-selected=true] { border-left-color:var(--accent); background:var(--s1); }
+  .tabs button[aria-selected=true] b { color:var(--t1); }
+  .tabs button[aria-selected=true] p { display:block; }
+  .tabs button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .view { position:sticky; top:20px; align-self:start; background:var(--deep); border:1px solid var(--line); padding:12px; }
+  .view img { display:block; width:100%; height:auto; }
+  .view .cap { color:var(--t2); font-size:13px; padding:10px 4px 0; }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); margin-top:72px; background:var(--s1); }
+  .stats div { padding:26px 28px; }
+  .stats b { display:block; font-size:36px; font-weight:650; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+  .stats span { color:var(--t2); font-size:14px; }
+  h2 { margin:96px 0 8px; font-size:40px; letter-spacing:-.025em; line-height:1.1; font-weight:650; }
+  .sub { margin:0 0 28px; color:var(--t2); font-size:18px; max-width:760px; }
+  .calc { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); }
+  .calc div { background:var(--bg); padding:18px 20px; }
+  .calc b { display:block; font-weight:600; }
+  .calc span { color:var(--t3); font-size:14px; }
+  .calc .kaza { grid-column:span 3; display:grid; grid-template-columns:1fr 260px; gap:20px; align-items:center; }
+  .calc .kaza b { color:var(--t1); font-size:16px; }
+  .calc .kaza img { width:100%; display:block; }
+  .local { display:grid; grid-template-columns:repeat(3,1fr); gap:28px; }
+  .local div { border-top:3px solid var(--accent); padding-top:14px; }
+  .local b { display:block; font-size:19px; margin-bottom:6px; }
+  .local p { margin:0; color:var(--t2); }
+  .install { display:grid; grid-template-columns:3fr 2fr; gap:48px; }
+  .steps { margin:0; padding:0; list-style:none; counter-reset:s; }
+  .steps li { counter-increment:s; display:grid; grid-template-columns:44px 1fr; padding:14px 0; border-bottom:1px solid var(--line); color:var(--t2); }
+  .steps li::before { content:counter(s); width:28px; height:28px; display:grid; place-items:center; background:var(--s2); color:var(--t1); font-weight:600; font-size:14px; }
+  .steps b { color:var(--t1); font-weight:600; }
+  .rows div { display:grid; grid-template-columns:150px 1fr; padding:11px 0; border-bottom:1px solid var(--line); color:var(--t2); font-size:15px; }
+  .rows span:first-child { color:var(--t3); }
+  details { margin-top:10px; padding:10px 14px; background:var(--s1); color:var(--t2); font-size:15px; }
+  summary { cursor:pointer; color:var(--t1); }
+  kbd { padding:0 5px; background:var(--s2); color:var(--t1); border:1px solid var(--line); font:13px ui-monospace, monospace; }
+  footer { margin-top:110px; background:var(--deep); border-top:1px solid var(--line); color:var(--t3); }
+  footer .wrap { display:flex; justify-content:space-between; padding-top:28px; padding-bottom:40px; font-size:14px; }
+  footer b { color:var(--t1); }
+  @media (max-width:900px) { .hero, .tour, .install { grid-template-columns:1fr; } .stats, .calc, .local { grid-template-columns:1fr 1fr; } .calc .kaza { grid-column:span 2; grid-template-columns:1fr; } h1 { font-size:40px; } .view { position:static; } .wrap { padding:0 20px; } .stats div { padding:18px 16px; } .stats b { font-size:26px; } .get { min-width:0; } .local { grid-template-columns:1fr; } .calc .kaza, .calc .odd { grid-column:1 / -1; } footer .wrap { flex-direction:column; gap:6px; } nav a:not(.cta) { display:none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Emsal</b><a href="#tur">Özellikler</a><a href="#hesap">Hesaplama</a><a href="#indir">Kurulum</a><a class="cta" href="#indir">İndir</a></div></nav>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Avukatın bütün işi, tek uygulamada.</h1>
+      <p class="lead">11 milyon karar, Anayasa Mahkemesi, mevzuat ve doktrin bilgisayarınızda. Olayı anlatınca emsal bulan bir asistan, müvekkil ve dosya takibi, hesaplamalar ve UYAP'a hazır dilekçeler.</p>
+    </div>
+    <div class="get">
+      <a data-dl="win" href="https://github.com/AbsoluteFermata/emsal-surumler/releases/latest"><b>Windows için indir</b><span data-size="win">Windows 10 ve 11</span></a>
+      <a data-dl="mac" href="https://github.com/AbsoluteFermata/emsal-surumler/releases/latest"><b>Mac için indir</b><span data-size="mac">Apple Silicon</span></a>
+      <p class="ver" data-ver>Son sürüm okunuyor…</p>
+    </div>
+  </div>
+
+  <div class="tour" id="tur">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-img="masa" data-cap="Masa: geciken iş, bu haftanın süreleri ve duruşmaları."><b>Masa</b><p>Bugün ne yapılacak, ne gecikti, hangi duruşma ve süre yaklaşıyor: açınca ilk bunu görürsünüz.</p></button>
+      <button role="tab" aria-selected="false" data-img="asistan" data-cap="Asistan: uygunsuz SGK çıkış kodu sorusu, Yargıtay 9. HD kararlarıyla."><b>Asistan</b><p>Olayı anlatın; kararlarda arar, okur, lehe ve aleyhe olanları ayırır. Her atıf arşivle karşılaştırılır. Kendi Claude, ChatGPT veya Gemini aboneliğinizle.</p></button>
+      <button role="tab" aria-selected="false" data-img="kutuphane-ara" data-cap="Kütüphane: 4.083 karar, 0,39 saniye."><b>Kütüphane</b><p>Kelime, esas ve karar no, daire ve yıl. Kararlar, AYM, doktrin, mevzuat, Resmî Gazete; internetsiz, saniyenin altında.</p></button>
+      <button role="tab" aria-selected="false" data-img="dosya" data-cap="Dosya: olay, kararlar, yapılacaklar, ücret, masraf ve avans."><b>Müvekkil ve dosya</b><p>Olay, notlar, kararlar, yapılacaklar, belgeler, ücret ve masraf bir arada. Yazdığınız anda kaydedilir.</p></button>
+      <button role="tab" aria-selected="false" data-img="takvim" data-cap="Takvim: duruşmalar, süreler, işler."><b>Takvim</b><p>Bütün dosyaların duruşma, süre ve işleri tek ayda.</p></button>
+      <button role="tab" aria-selected="false" data-img="infaz" data-cap="İnfaz: 4 yıl 2 ay, 45 gün mahsup."><b>Hesaplama</b><p>İnfazdan işçilik alacaklarına; her sonucun altında dayandığı madde.</p></button>
+      <button role="tab" aria-selected="false" data-img="editor" data-cap="Editör: işçilik alacakları dava dilekçesi taslağı."><b>Dilekçe ve sözleşme</b><p>Asistan taslağı dosyadaki bilgilerle hazırlar, türüne göre kontrol eder; UDF, Word veya PDF.</p></button>
+    </div>
+    <div class="view"><img id="tv" src="img/masa.webp" alt="" width="1440" height="900"><div class="cap" id="tc">Masa: geciken iş, bu haftanın süreleri ve duruşmaları.</div></div>
+  </div>
+
+  <div class="stats">
+    <div><b>11.051.897</b><span>Yargıtay, Danıştay, istinaf ve ilk derece kararı</span></div>
+    <div><b>22.630</b><span>Anayasa Mahkemesi kararı</span></div>
+    <div><b>12.544</b><span>hukuk dergisi makalesi</span></div>
+    <div><b>≈19.000</b><span>kanun, yönetmelik ve tebliğ</span></div>
+  </div>
+
+  <h2 id="hesap">Hesap, dayandığı maddeyle.</h2>
+  <p class="sub">Açık kalan noktayı tek tıkla asistana sorarsınız; asistan da aynı hesapları kullanır.</p>
+  <div class="calc">
+    <div><b>İnfaz</b><span>koşullu salıverilme, denetimli serbestlik</span></div>
+    <div><b>Faiz</b><span>yasal, ticari, mevduat; döviz</span></div>
+    <div><b>Harç ve vekâlet</b><span>karar tarihindeki tarifeyle</span></div>
+    <div><b>İşçilik alacakları</b><span>kıdem, ihbar, fazla mesai, UBGT</span></div>
+    <div><b>Netten brüte</b><span>ve brütten nete</span></div>
+    <div><b>Süre ve UETS</b><span>tebliğ ve son gün</span></div>
+    <div><b>Zamanaşımı</b><span>107 süre, kanun metninden</span></div>
+    <div><b>Tazminat</b><span>iş göremezlik, destekten yoksun kalma</span></div>
+    <div class="odd"><b>Maluliyet</b><span>birleştirme, epikrizden tahmin</span></div>
+    <div class="kaza"><span><b>Kaza</b><span>Tutanağı yapıştırın ya da taratın: kutular okunur, KTK m.84'e göre kusur aralığı tahmin edilir, olay üç boyutlu canlandırılır.</span></span><img src="img/kaza3d.webp" alt="Kazanın üç boyutlu canlandırması" loading="lazy"></div>
+  </div>
+
+  <h2>Bilgisayarınızda.</h2>
+  <p class="sub">Kayıtlarınız bir sunucuda değil, sizde durur.</p>
+  <div class="local">
+    <div><b>Kayıtlar sizde</b><p>Arşiv, müvekkiller, dosyalar ve belgeler bilgisayarınızda. Arama ve hesaplamalar internetsiz çalışır.</p></div>
+    <div><b>Yalnızca siz sorunca</b><p>Asistana sorduğunuzda soru ve eklediğiniz belge yalnızca kendi yapay zekâ hesabınıza gider.</p></div>
+    <div><b>Resmî kaynaklar</b><p>Kararlar ve mevzuat resmî, açık kaynaklardan derlenir. Güncellemeleri uygulama kendisi bulur.</p></div>
+  </div>
+
+  <h2 id="indir">Beş adımda hazır.</h2>
+  <p class="sub" data-ver></p>
+  <div class="install">
+    <div>
+      <ol class="steps">
+        <li><span><b>İndirip açın.</b> Windows'ta <kbd>EmsalKurulum</kbd>'u çalıştırın; Mac'te <kbd>Emsal.app</kbd>'i Uygulamalar'a sürükleyin.</span></li>
+        <li><span><b>Sistemin uyarısını bir kez geçin.</b> Uygulama henüz yayıncı sertifikasıyla imzalı değil.</span></li>
+        <li><span><b>Arşivi indirin.</b> 2024’ten bu yana kararlar (yaklaşık 5 GB) birkaç dakikada iner; kalan yıllar siz çalışırken iner.</span></li>
+        <li><span><b>Lisans alın.</b> Cihaz kodunu e-postayla gönderin, gelen kodu yapıştırın.</span></li>
+        <li><span><b>Yapay zekâ hesabınızı bağlayın.</b> Arama ve hesaplamalar aboneliksiz de çalışır.</span></li>
+      </ol>
+      <details><summary>Windows "bilgisayarınızı korudu" diyorsa</summary><p><kbd>Ek bilgi</kbd>, sonra <kbd>Yine de çalıştır</kbd>.</p></details>
+      <details><summary>Mac "Emsal açılamıyor" diyorsa</summary><p>Sistem Ayarları &gt; Gizlilik ve Güvenlik'te <kbd>Yine de Aç</kbd>.</p></details>
+    </div>
+    <div>
+      <div class="get get-low">
+        <a data-dl="win" href="https://github.com/AbsoluteFermata/emsal-surumler/releases/latest"><b>Windows için indir</b><span data-size="win">Windows 10 ve 11</span></a>
+        <a data-dl="mac" href="https://github.com/AbsoluteFermata/emsal-surumler/releases/latest"><b>Mac için indir</b><span data-size="mac">Apple Silicon</span></a>
+      </div>
+      <div class="rows">
+        <div><span>Disk</span><span>Yaklaşık 25 GB boş yer</span></div>
+        <div><span>İnternet</span><span>İlk indirme için</span></div>
+        <div><span>Yapay zekâ</span><span>Claude, ChatGPT veya Gemini aboneliği</span></div>
+        <div><span>Lisans, sorular</span><span><a href="mailto:emsal.destek@gmail.com">emsal.destek@gmail.com</a></span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer><div class="wrap"><b>Emsal</b><span>Yapay zekâ cevapları ve hesaplar avukatın değerlendirmesi içindir.</span></div></footer>
+<script src="dl.js"></script>
+<script>
+  // Feature tour: a tab swaps the screenshot; arrow keys move between tabs
+  const tabs = [...document.querySelectorAll("[role=tab]")], tv = document.getElementById("tv"), tc = document.getElementById("tc");
+  tabs.forEach(t => new Image().src = `img/${t.dataset.img}.webp`);
+  const pick = t => { tabs.forEach(x => x.setAttribute("aria-selected", x === t)); tv.src = `img/${t.dataset.img}.webp`; tc.textContent = t.dataset.cap; };
+  tabs.forEach((t, i) => { t.onclick = () => pick(t); t.onkeydown = e => { const d = e.key === "ArrowDown" ? 1 : e.key === "ArrowUp" ? -1 : 0; if (d) { e.preventDefault(); const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); pick(n); } }; });
+</script>
+</body>
+</html>
