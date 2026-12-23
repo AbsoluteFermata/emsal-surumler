@@ -40,6 +40,22 @@ body { background:var(--face); }
 .step h2 { max-width:20em; font-size:clamp(28px, 2.7vw, 38px); letter-spacing:-.012em; } .step > p { max-width:36em; margin-top:14px; color:var(--ink-2); font-size:19px; }
 .step figure { max-height:668px; margin-top:32px; padding:clamp(14px, 2.2vw, 30px) clamp(14px, 2.2vw, 30px) 0; border-radius:7px; background:var(--desk); overflow:hidden; } .step img { width:100%; border-radius:7px 7px 0 0; }
 
+[data-palette=lacivert] { --desk: #1c2e4f; --desk-2: #2d4269; --on-desk: #eef2f8; --on-desk-2: #b9c5da; --bar-c: #ffffff; --on-bar: #172640; --strip-c: #e2e7ef; --face: #ffffff; --fill: #f0f3f7; --line: #d6dde7; --ink: #16202f; --ink-2: #536074; --tool: #1f3f78; --on-tool: #ffffff; --tint: #1f4687; --wash: #e1eaf8; --late: #b91c2c; --soon: #8a5300; --good: #14703f; }
+[data-palette=bordo] { --desk: #d3cdcb; --desk-2: #c2bab8; --on-desk: #2a1c1d; --on-desk-2: #4f4041; --bar-c: #ffffff; --on-bar: #2a1c1d; --strip-c: #e7e2e0; --face: #ffffff; --fill: #f4f1f0; --line: #ddd6d4; --ink: #241a1b; --ink-2: #665759; --tool: #741c2c; --on-tool: #ffffff; --tint: #7f2032; --wash: #f6e6e8; --late: #b34700; --soon: #7a5a00; --good: #14703f; }
+[data-palette=cuha] { --desk: #1d3a30; --desk-2: #2d5043; --on-desk: #edf4f0; --on-desk-2: #b4ccc1; --bar-c: #ffffff; --on-bar: #142a22; --strip-c: #dfe8e3; --face: #ffffff; --fill: #eff4f1; --line: #d3ded8; --ink: #13231c; --ink-2: #4f635a; --tool: #1d5642; --on-tool: #ffffff; --tint: #1c5c46; --wash: #dcefe6; --late: #b91c2c; --soon: #8a5300; --good: #14703f; }
+[data-palette=pirinc] { --desk: #2e2c29; --desk-2: #45423d; --on-desk: #f4f1ea; --on-desk-2: #c4beb2; --bar-c: #ffffff; --on-bar: #24221f; --strip-c: #e8e6e1; --face: #ffffff; --fill: #f4f3f0; --line: #dcd9d3; --ink: #211f1c; --ink-2: #615d55; --tool: #6f5413; --on-tool: #ffffff; --tint: #735610; --wash: #f4ebd2; --late: #b91c2c; --soon: #a04400; --good: #14703f; }
+[data-palette=kagit] { --desk: #cdc6b6; --desk-2: #bbb3a1; --on-desk: #2b2720; --on-desk-2: #463f34; --bar-c: #fbf8f0; --on-bar: #2b2720; --strip-c: #e6e0d2; --face: #fbf8f0; --fill: #f0ebdf; --line: #d9d2c2; --ink: #29251e; --ink-2: #625b4e; --tool: #2f3654; --on-tool: #ffffff; --tint: #333c63; --wash: #e5e4e6; --late: #a3212f; --soon: #7d4e00; --good: #2c6a3f; }
+[data-palette=grafit] { --desk: #c6c8ca; --desk-2: #b4b7b9; --on-desk: #1e1f20; --on-desk-2: #424548; --bar-c: #ffffff; --on-bar: #1c1d1e; --strip-c: #e4e5e6; --face: #ffffff; --fill: #f1f2f2; --line: #d9dbdc; --ink: #1c1d1e; --ink-2: #5a5d60; --tool: #2b2e31; --on-tool: #ffffff; --tint: #2b2e31; --wash: #e4e6e8; --late: #b91c2c; --soon: #8a5300; --good: #14703f; }
+/* The visitor arranges the app: a layout moves the panels, a colour runs over the section. Pictures: img/duzen/<colour>-<layout>.webp */
+.own { background:var(--desk); color:var(--on-desk); } .own .wrap { padding:clamp(60px, 10vh, 108px) 0 clamp(48px, 8vh, 88px); } .own :focus-visible { outline-color:var(--on-desk); }
+.own h2 { font-size:clamp(28px, 2.7vw, 38px); letter-spacing:-.012em; } .own h2 + p { max-width:36em; margin-top:14px; color:var(--on-desk-2); font-size:19px; }
+.pick { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px 32px; margin:32px 0 14px; } .lays, .cols { display:flex; flex-wrap:wrap; align-items:center; gap:4px; } .lays { margin-left:-11px; } .cols { gap:8px; }
+.lays button { display:flex; align-items:center; gap:9px; height:38px; padding:0 14px 0 11px; border:0; border-radius:6px; background:none; color:var(--on-desk-2); font-weight:560; cursor:pointer; transition:background .14s, color .14s; } .lays button:hover { background:var(--desk-2); color:var(--on-desk); } .lays button[aria-selected=true] { background:var(--bar-c); color:var(--on-bar); }
+.lays svg { width:27px; height:19px; fill:currentColor; opacity:.7; } .lays [aria-selected=true] svg { opacity:1; }
+.cols span { min-width:5.6em; margin-right:6px; font-weight:600; text-align:right; } .sw { width:44px; height:34px; padding:0; border:0; border-radius:5px; background:linear-gradient(90deg, var(--desk) 0 38%, var(--tool) 38% 69%, var(--face) 69%); box-shadow:0 0 0 1px rgb(128 128 128 / .6); cursor:pointer; } .sw[aria-checked=true] { outline:2px solid var(--ring); outline-offset:3px; } .cols { --ring:var(--on-desk); }
+.stagebox { overflow-x:auto; scrollbar-width:thin; } .stage { position:relative; } .shot { position:absolute; left:calc(var(--x)*var(--k)*1px); top:calc(var(--y)*var(--k)*1px); width:calc(var(--w)*var(--k)*1px); height:calc(var(--h)*var(--k)*1px); overflow:hidden; border-radius:7px; background:var(--face); transition:left .55s cubic-bezier(.3,.75,.2,1), top .55s cubic-bezier(.3,.75,.2,1), width .55s cubic-bezier(.3,.75,.2,1), height .55s cubic-bezier(.3,.75,.2,1), opacity .25s; }
+.shot.off { opacity:0; pointer-events:none; } .shot.new { transition:opacity .3s .06s; } .shot img { position:absolute; max-width:none; width:calc(1440*var(--k)*1px); left:calc(var(--ix)*var(--k)*-1px); top:calc(var(--iy)*var(--k)*-1px); opacity:0; transition:opacity .3s; } .shot img.on { opacity:1; }
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
 .nums { background:var(--strip-c); } .nums ul { display:grid; grid-template-columns:1.35fr 1fr 1fr 1fr; gap:36px 48px; padding:clamp(52px, 8vh, 88px) 0; }
 .nums b { display:block; font-size:clamp(38px, 4vw, 58px); font-weight:700; line-height:1.05; letter-spacing:-.025em; white-space:nowrap; } .nums span { display:block; max-width:15em; margin-top:10px; color:var(--ink-2); font-size:18px; line-height:1.4; }
 .more { background:var(--face); } .more .wrap { padding:clamp(56px, 9vh, 100px) 0; } .more h2 { font-size:clamp(28px, 2.7vw, 38px); }
@@ -48,7 +64,7 @@ body { background:var(--face); }
 .btns { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; } .btns a { min-width:200px; padding:14px 22px 15px; border-radius:6px; background:var(--tool); color:var(--on-tool); font-size:18px; font-weight:680; line-height:1.3; text-align:center; text-decoration:none; }
 .how { display:grid; grid-template-columns:1fr 1fr; gap:64px; margin-top:44px; } .how h3 { font-size:23px; } .how ol { counter-reset:n; margin:18px 0 28px; border-bottom:1px solid var(--desk-2); } .how li { display:grid; grid-template-columns:30px 1fr; padding:13px 0 14px; border-top:1px solid var(--desk-2); font-size:18px; counter-increment:n; } .how li::before { content:counter(n); color:var(--on-desk-2); } .how .btns { margin:0; }
 .end { background:var(--desk); color:var(--on-desk-2); font-size:16px; } .end .wrap { padding:22px 0 30px; border-top:1px solid var(--desk-2); } .end a { color:var(--on-desk); }
-@media (max-width:980px) { .nums ul { grid-template-columns:1fr 1fr; } .wrap { width:calc(100% - 40px); } .way { display:block; } .file { position:static; margin-top:-36px; } .more dl, .how { grid-template-columns:1fr; gap:36px; } .more dl { gap:0; } .told blockquote { text-indent:0; } .btns a { flex:1 1 100%; } }
+@media (max-width:980px) { .cols span { flex:1 0 100%; text-align:left; } .nums ul { grid-template-columns:1fr 1fr; } .wrap { width:calc(100% - 40px); } .way { display:block; } .file { position:static; margin-top:-36px; } .more dl, .how { grid-template-columns:1fr; gap:36px; } .more dl { gap:0; } .told blockquote { text-indent:0; } .btns a { flex:1 1 100%; } }
 @media (max-width:520px) { .nums ul { grid-template-columns:1fr; gap:26px; } }
 </style>
 </head>
@@ -71,6 +87,11 @@ body { background:var(--face); }
     <section class="step" data-step="durusma"><h2>Süreyi ve duruşmayı takvim hatırlatır.</h2><p>Bütün dosyaların işleri tek ayda. Uygulamayı açınca önce geciken ve yaklaşan işleri görürsünüz.</p><figure><img src="img/p-takvim.webp" alt="Aralık takvimi" width="1640" height="1280" loading="lazy"></figure></section>
   </div>
 </main>
+<section class="own" id="own" data-palette="kagit"><div class="wrap">
+  <h2>İstediğiniz gibi düzenleyin.</h2><p>Hazır düzenlerden birini seçin ya da panelleri taşıyıp kendi düzeninizi kaydedin. Altı rengin açık ve koyu hâli var.</p>
+  <div class="pick"><div class="lays" id="lays" role="tablist" aria-label="Düzen"></div><div class="cols"><span id="colname" aria-live="polite">Kâğıt</span><div class="cols" id="cols" role="radiogroup" aria-label="Renk"></div></div></div>
+  <div class="stagebox"><div class="stage" id="stage" role="img" aria-label="Emsal, seçilen düzen ve renkte"></div></div>
+</div></section>
 <section class="nums" aria-label="Arşivde"><ul class="wrap"><li><b>11 milyon+</b><span>Yargıtay, Danıştay ve istinaf kararı</span></li><li><b>20 bin+</b><span>Anayasa Mahkemesi kararı</span></li><li><b>19 bin+</b><span>kanun, yönetmelik ve tebliğ</span></li><li><b>12 bin+</b><span>hukuk dergisi makalesi</span></li></ul></section>
 <section class="more"><div class="wrap"><h2>Dosya da arşiv de sizde.</h2><dl>
   <div><dt>Kayıtlarınız bilgisayarınızda</dt><dd>Müvekkiller ve belgeler bir sunucuya gitmez. Yalnızca asistana sorduğunuzda soru ve açık dosyanın bilgileri kendi yapay zekâ hesabınıza gider.</dd></div>
@@ -86,5 +107,43 @@ body { background:var(--face); }
 const steps = [...document.querySelectorAll("[data-step]")];
 const fill = () => steps.forEach(s => document.querySelector(`[data-for=${s.dataset.step}]`).classList.toggle("in", s === steps[0] || innerWidth <= 980 || s.getBoundingClientRect().top < innerHeight * .62 || scrollY + innerHeight > document.documentElement.scrollHeight - 8));
 addEventListener("scroll", fill, { passive: true }); addEventListener("resize", fill); fill();
+
+// ---- the visitor's own layout and colour ----
+// Places of the panels in the app at 1440 x 860: [panel, x, y, width, height]
+const PLACES = {"tek":[["masa",6,46,1428,760]],"arastirma":[["kutuphane",6,46,424.8,760],["karar",436.8,46,566.4,760],["asistan",1009.2,46,424.8,760]],"dilekce":[["asistan",6,46,382.3,760],["belge",394.3,46,608.9,760],["karar",1009.2,46,424.8,452.4],["kutuphane",1009.2,504.4,424.8,301.6]],"durusma":[["dosya",6,46,538.1,760],["karar",550.1,46,481.4,760],["masa",1037.5,46,396.5,414.7],["belge",1037.5,466.7,396.5,339.3]],"muvekkil":[["muvekkil",6,46,426.6,760],["dosya",438.6,46,995.4,760]],"hesap":[["hesap",6,46,853.2,760],["kutuphane",865.2,46,568.8,414.7],["takvim",865.2,466.7,568.8,339.3]]};
+const LAYS = { tek: "Tek sayfa", arastirma: "Araştırma", dilekce: "Dilekçe", durusma: "Duruşma", muvekkil: "Müvekkil", hesap: "Hesap" }, COLS = { lacivert: "Lacivert", bordo: "Bordo", cuha: "Çuha yeşili", pirinc: "Pirinç", kagit: "Kâğıt", grafit: "Grafit" };
+const $ = id => document.getElementById(id), own = $("own"), stage = $("stage"), panels = {}, calm = matchMedia("(prefers-reduced-motion:reduce)"); let lay = "arastirma", col = "kagit", turn = 0;
+const pic = (c, l) => `img/duzen/${c}-${l}.webp`, load = src => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+for (const [l, list] of Object.entries(PLACES)) {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.dataset.l = l; b.onclick = () => arrange(l); $("lays").append(b);
+  b.innerHTML = `<svg viewBox="0 0 1428 1005" aria-hidden="true">${list.map(([, x, y, w, h]) => `<rect x="${x - 6}" y="${(y - 46) * 1.32}" width="${w - 34}" height="${h * 1.32 - 34}" rx="30"/>`).join("")}</svg>${LAYS[l]}`;
+  for (const [k, x, y] of list) { const p = panels[k] ??= stage.appendChild(Object.assign(document.createElement("div"), { className: "shot off" })), i = new Image(); i.alt = ""; i.draggable = false; i.dataset.l = l; i.style.setProperty("--ix", x); i.style.setProperty("--iy", y); p.append(i); }
+}
+for (const [c, n] of Object.entries(COLS)) { const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.title = n; b.dataset.palette = c; b.setAttribute("role", "radio"); b.setAttribute("aria-label", n); b.onclick = () => paint(c, b); $("cols").append(b); }
+function marks() {
+  for (const b of $("lays").children) { const on = b.dataset.l === lay; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; }
+  for (const b of $("cols").children) { const on = b.dataset.palette === col; b.setAttribute("aria-checked", on); b.tabIndex = on ? 0 : -1; } $("colname").textContent = COLS[col];
+}
+function place() {
+  for (const [k, p] of Object.entries(panels)) {
+    const at = PLACES[lay].find(x => x[0] === k), fresh = at && p.classList.contains("off"); p.classList.toggle("off", !at); if (!at) continue;
+    if (fresh) { p.classList.add("new"); setTimeout(() => p.classList.remove("new"), 560); }   // a panel that was not there appears in its place
+    ["--x", "--y", "--w", "--h"].forEach((v, n) => p.style.setProperty(v, at[n + 1] - [6, 46, 0, 0][n]));
+    for (const i of p.children) { const on = i.dataset.l === lay; if (on && i.getAttribute("src") !== pic(col, lay)) i.src = pic(col, lay); i.classList.toggle("on", on); }
+  }
+}
+async function arrange(l) { lay = l; marks(); const n = ++turn; await load(pic(col, l)); if (n === turn) place(); }
+async function paint(c, from) {
+  if (c === col) return; col = c; marks(); const n = ++turn; await load(pic(c, lay)); if (n !== turn) return;
+  const go = () => { own.dataset.palette = c; place(); return Promise.all([...stage.querySelectorAll(".on")].map(i => i.decode().catch(() => {}))); };
+  if (!document.startViewTransition || calm.matches) return go();
+  const r = from.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  document.startViewTransition(go).ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 620, easing: "cubic-bezier(.4,.1,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {});
+}
+const arrows = (box, act) => box.addEventListener("keydown", e => { const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key], all = [...box.children], i = all.indexOf(document.activeElement); if (!d || i < 0) return; e.preventDefault(); const b = all[(i + d + all.length) % all.length]; act(b); b.focus(); });
+arrows($("lays"), b => arrange(b.dataset.l)); arrows($("cols"), b => paint(b.dataset.palette, b));
+const size = () => { const w = Math.max(stage.parentNode.clientWidth, 860); stage.style.setProperty("--k", w / 1428); stage.style.width = `${w}px`; stage.style.height = `${w * 760 / 1428}px`; };
+new ResizeObserver(size).observe(stage.parentNode); size(); marks();
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); arrange(lay); } }, { rootMargin: "900px" }).observe(own);   // no picture before the reader comes near
 </script>
 </body></html>
